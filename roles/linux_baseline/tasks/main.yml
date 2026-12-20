@@ -20,3 +20,13 @@
   ansible.builtin.debug:
     msg: "Service manager: {{ ansible_facts.service_mgr | default('unknown') }}"
   changed_when: false
+- name: Report discovered mount capacity without modifications
+  ansible.builtin.debug:
+    msg:
+      mount: "{{ item.mount }}"
+      available_bytes: "{{ item.size_available | default(0) }}"
+      total_bytes: "{{ item.size_total | default(0) }}"
+  loop: "{{ ansible_facts.mounts | default([]) }}"
+  loop_control:
+    label: "{{ item.mount }}"
+  changed_when: false
