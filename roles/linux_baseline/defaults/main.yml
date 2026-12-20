@@ -1,0 +1,3 @@
+---
+baseline_min_memory_mb: 1024
+baseline_min_processor_vcpus: 1

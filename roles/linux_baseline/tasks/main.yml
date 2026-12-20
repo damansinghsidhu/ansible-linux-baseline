@@ -1,0 +1,15 @@
+---
+- name: Report baseline facts
+  ansible.builtin.debug:
+    msg:
+      distribution: "{{ ansible_facts.distribution | default('unknown') }}"
+      distribution_version: "{{ ansible_facts.distribution_version | default('unknown') }}"
+      memory_mb: "{{ ansible_facts.memtotal_mb | default(0) }}"
+      processors: "{{ ansible_facts.processor_vcpus | default(0) }}"
+      memory_target_met: "{{ (ansible_facts.memtotal_mb | default(0) | int) >= (baseline_min_memory_mb | int) }}"
+      processor_target_met: "{{ (ansible_facts.processor_vcpus | default(0) | int) >= (baseline_min_processor_vcpus | int) }}"
+  changed_when: false
+- name: Read-only check of service manager
+  ansible.builtin.debug:
+    msg: "Service manager: {{ ansible_facts.service_mgr | default('unknown') }}"
+  changed_when: false

@@ -1,0 +1,7 @@
+---
+- name: Read-only baseline assessment of authorized Linux lab hosts
+  hosts: lab
+  gather_facts: true
+  become: false
+  roles:
+    - linux_baseline
