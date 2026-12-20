@@ -1,4 +1,11 @@
 ---
+- name: Validate baseline threshold inputs
+  ansible.builtin.assert:
+    that:
+      - (baseline_min_memory_mb | int) > 0
+      - (baseline_min_processor_vcpus | int) > 0
+    fail_msg: Baseline thresholds must be positive.
+  changed_when: false
 - name: Report baseline facts
   ansible.builtin.debug:
     msg:
