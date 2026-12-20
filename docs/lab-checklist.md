@@ -1,0 +1,2 @@
+# Ansible baseline lab checklist
+Use an isolated VM and the supplied localhost inventory. Before any run, use --list-hosts to verify the target. Run --syntax-check and --check first. Override the lab thresholds with -e baseline_min_memory_mb=2048 if appropriate. Review facts and mount capacities; thresholds are illustrative, not security compliance controls. Capture only sanitized output. The role reports and validates inputs; it does not remediate systems.

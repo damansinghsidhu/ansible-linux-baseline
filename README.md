@@ -12,3 +12,5 @@ The default inventory targets localhost. Review the host list before any modific
 ## Structure
 `inventory.ini` -> `playbook.yml` -> `roles/linux_baseline/tasks/main.yml`.
 CI is configured for syntax validation and check-mode execution; the workflow must run on GitHub after publishing.
+
+See the [lab checklist](docs/lab-checklist.md) for preflight and threshold override examples. Mounts discovered by facts are also reported.
